@@ -1,0 +1,35 @@
+name: 'clickhouse_migration'
+version: '1.0.0'
+# Project metadata
+name: 'clickhouse_migration'
+version: '1.0.0'
+quoting:
+  schema: false
+  database: true
+
+profile: 'clickhouse_migration'
+
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+models:
+  clickhouse_migration:
+    # Default for all models (if not overridden)
+    +materialized: view
+    # :second_place_medal: Silver layer - external data sources or staging from raw
+    silver:
+      +database: dbt_silver_DB
+      +tags: ["silver"]
+    golden:
+      +database: dbt_golden_DB
+      +tags: ["golden"]

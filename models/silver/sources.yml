@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: silver
+    database: dbt_silver_DB
+    tables:
+      - name: silver_users
+      - name: silver_users_ads
+      - name: silver_user_profiles
+      - name: silver_user_engagement
+      
